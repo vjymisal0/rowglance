@@ -5,7 +5,7 @@ Compare two CSV or TSV exports by ID, spot added, removed and edited rows, and r
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/vjymisal0)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/vjymisal0)
 
-**[Download the offline app](https://github.com/vjymisal0/rowglance/releases/latest/download/rowglance.html)** · [GitHub releases](https://github.com/vjymisal0/rowglance/releases) · [Report an issue](https://github.com/vjymisal0/rowglance/issues)
+**[Download the offline app](https://github.com/vjymisal0/rowglance/releases/latest/download/rowglance.html)** · [npm package](https://www.npmjs.com/package/rowglance) · [GitHub releases](https://github.com/vjymisal0/rowglance/releases) · [Report an issue](https://github.com/vjymisal0/rowglance/issues)
 
 Rowglance matches records even when someone sorts the rows or moves the columns. Everything runs on your device.
 
@@ -31,10 +31,9 @@ The HTML file works offline with JavaScript enabled. You can give someone just t
 
 ## Use the CLI
 
-With Node.js 20 or later, install the [v0.1.0 package](https://github.com/vjymisal0/rowglance/releases/download/v0.1.0/rowglance-0.1.0.tgz) from GitHub. Run a comparison or create a reusable browser app.
+With Node.js 20 or later, run a comparison or create a reusable browser app.
 
 ```sh
-npm install https://github.com/vjymisal0/rowglance/releases/download/v0.1.0/rowglance-0.1.0.tgz
 npx rowglance monday.csv tuesday.csv --key Order --html changes.html
 npx rowglance --app compare.html
 ```
@@ -67,7 +66,9 @@ npx rowglance old.csv new.csv -k Warehouse -k SKU -i "Export time" --json
 
 ## Use inside JavaScript or TypeScript
 
-After installing the package in your project, import the functions you need.
+```sh
+npm install rowglance
+```
 
 ```js
 import { compareCsv, csvHeaders } from 'rowglance';
