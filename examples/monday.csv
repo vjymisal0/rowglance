@@ -1,0 +1,9 @@
+Order,Customer,Item,Qty,Status,Total
+1041,Maple Studio,Desk lamp,1,Packed,48.00
+1042,Birch Books,Notebook,12,Processing,72.00
+1043,North Pier,Ceramic mug,4,Shipped,56.00
+1044,Alta Works,Wall clock,1,Processing,64.00
+1045,Fern & Co,Desk tray,3,Packed,51.00
+1046,Clay House,Desk lamp,2,Packed,96.00
+1047,Mayfield,Pen set,2,Shipped,28.00
+1048,Arbor School,Notebook,24,Processing,144.00
