@@ -2,8 +2,10 @@
 
 Compare two CSV or TSV exports by ID, spot added, removed and edited rows, and review each changed cell in a searchable offline HTML report.
 
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/vjymisal0)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/vjymisal0)
+[![npm version](https://img.shields.io/npm/v/rowglance.svg)](https://www.npmjs.com/package/rowglance)
+[![npm downloads](https://img.shields.io/npm/dm/rowglance.svg)](https://www.npmjs.com/package/rowglance)
+[![CI](https://github.com/vjymisal0/rowglance/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/rowglance/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **[Download the offline app](https://github.com/vjymisal0/rowglance/releases/latest/download/rowglance.html)** · [npm package](https://www.npmjs.com/package/rowglance) · [GitHub releases](https://github.com/vjymisal0/rowglance/releases) · [Report an issue](https://github.com/vjymisal0/rowglance/issues)
 
@@ -99,8 +101,10 @@ Rowglance keeps both files in memory. Use it for exports that fit comfortably in
 
 Run `npm test` to rebuild and run the API and CLI tests. For the optional browser checks, set `CHROMIUM_PATH` to a local Chromium executable and run `node web/check.js`. Run `npm pack` to produce the installable archive.
 
-## Support Rowglance
+## License
 
-If Rowglance saves you time going through daily exports, you can [sponsor development on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0). Feedback and sample cases with fictional data are welcome in [Issues](https://github.com/vjymisal0/rowglance/issues).
+MIT. The HTML build bundles the CSV parser. See `THIRD-PARTY.txt` for its notice.
 
-MIT license. The HTML build bundles the CSV parser. See `THIRD-PARTY.txt` for its notice.
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0). Feedback and sample cases with fictional data are welcome in [Issues](https://github.com/vjymisal0/rowglance/issues).

@@ -2,7 +2,11 @@
   "name": "rowglance",
   "version": "0.1.0",
   "description": "Compare two CSV or TSV exports by ID, spot added, removed and edited rows, and review each changed cell in a searchable offline HTML report.",
-  "author": "vjymisal0 (https://github.com/vjymisal0)",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vjymisal0/rowglance.git"
@@ -10,8 +14,8 @@
   "homepage": "https://github.com/vjymisal0/rowglance#readme",
   "bugs": { "url": "https://github.com/vjymisal0/rowglance/issues" },
   "funding": [
-    { "type": "github", "url": "https://github.com/sponsors/vjymisal0" },
-    { "type": "buymeacoffee", "url": "https://buymeacoffee.com/vjymisal0" }
+    "https://github.com/sponsors/vjymisal0",
+    "https://buymeacoffee.com/vjymisal0"
   ],
   "type": "module",
   "license": "MIT",
@@ -45,7 +49,8 @@
     "src",
     "dist/rowglance.html",
     "examples",
-    "THIRD-PARTY.txt"
+    "THIRD-PARTY.txt",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "node web/build.js",
