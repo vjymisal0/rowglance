@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Set the npm `author` field to Vijay Misal (https://github.com/vjymisal0) and list `funding` URLs in the same form as the other packages.
 - Ship CHANGELOG.md in the package.
