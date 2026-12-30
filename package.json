@@ -1,6 +1,6 @@
 {
   "name": "rowglance",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Compare two CSV or TSV exports by ID, spot added, removed and edited rows, and review each changed cell in a searchable offline HTML report.",
   "author": {
     "name": "Vijay Misal",
@@ -11,7 +11,7 @@
     "type": "git",
     "url": "git+https://github.com/vjymisal0/rowglance.git"
   },
-  "homepage": "https://github.com/vjymisal0/rowglance#readme",
+  "homepage": "https://rowglance.vijaymisal.tech",
   "bugs": {
     "url": "https://github.com/vjymisal0/rowglance/issues"
   },

@@ -70,3 +70,32 @@ test('rejects invalid headers and malformed CSV', () => {
     assert.throws(() => diff(text, 'id'));
   }
 });
+
+test('mixed line endings do not change values or rows', () => {
+  const clean = 'id,t\n1,a\n2,b\n3,c';
+  for (const mixed of [
+    'id,t\n1,a\r\n2,b\r\n3,c\r\n',
+    'id,t\r\n1,a\n2,b\r\n3,c\n',
+    'id,t\n1,a\n\r\n2,b\r\n\n3,c',
+    'id,t\r1,a\r\n2,b\n3,c\r',
+    'id,t\r1,a\r2,b\r3,c'
+  ]) {
+    for (const delimiter of [undefined, ',']) {
+      assert.equal(diff(mixed, clean, { delimiter }).counts.unchanged, 3, JSON.stringify(mixed));
+      assert.equal(diff(clean, mixed, { delimiter }).different, false, JSON.stringify(mixed));
+    }
+  }
+  assert.deepEqual(csvHeaders('id,"t"\n1,"a"\r\n'), ['id', 't']);
+});
+
+test('keeps line breaks inside quoted cells, whatever ends the rows', () => {
+  for (const end of ['\n', '\r\n', '\r']) {
+    for (const inner of ['\n', '\r\n', '\r']) {
+      const text = ['"id","a' + inner + 'b"', '1,"x' + inner + 'y"', '2,z', ''].join(end);
+      assert.deepEqual(csvHeaders(text), ['id', 'a' + inner + 'b']);
+      const r = diff(text, '"id","a' + inner + 'b"\n1,q\n2,z\r\n');
+      assert.equal(r.changed[0].changes[0].before, 'x' + inner + 'y');
+      assert.equal(r.counts.unchanged, 1);
+    }
+  }
+});

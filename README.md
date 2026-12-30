@@ -93,7 +93,7 @@ Both functions accept CSV text. The ESM package includes TypeScript declarations
 
 ## How matching works
 
-Use UTF-8 CSV or TSV with a header row. Export Excel workbooks as CSV first. Row and column order do not matter. Surrounding whitespace is trimmed from headers. Cell values are compared as exact strings, so `01` differs from `1`. Completely empty lines are skipped. Blank or duplicate keys stop the comparison. An edited key appears as a removal and an addition.
+Use UTF-8 CSV or TSV with a header row. Export Excel workbooks as CSV first. Row and column order do not matter. Surrounding whitespace is trimmed from headers. Cell values are compared as exact strings, so `01` differs from `1`. Completely empty lines are skipped. A file may mix Windows and Unix line endings. Line breaks inside quoted cells are part of the value. Blank or duplicate keys stop the comparison. An edited key appears as a removal and an addition.
 
 Rowglance keeps both files in memory. Use it for exports that fit comfortably in memory. If auto-detection is ambiguous, choose the separator with the CLI. Comparisons run locally. Saved reports include the input file names, key values, changed cells and added or removed rows, including results hidden by filters. Review them before sharing.
 

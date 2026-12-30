@@ -27,6 +27,17 @@ function detectDelimiter(text) {
   return separators[scores.indexOf(Math.max(...scores))];
 }
 
+// One file can mix row endings. A lone CR ends a row only in files whose first row ends with one.
+function rowEndings(text) {
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '"') quoted = !quoted;
+    else if (!quoted && text[i] === '\n') break;
+    else if (!quoted && text[i] === '\r') return text[i + 1] === '\n' ? ['\r\n', '\n'] : ['\r\n', '\n', '\r'];
+  }
+  return ['\r\n', '\n'];
+}
+
 function read(text, delimiter, label) {
   if (typeof text !== 'string') throw new TypeError(label + ' must be CSV text.');
   if (text.includes('\0')) throw new Error(label + ' contains binary data. Export as UTF-8 CSV.');
@@ -34,7 +45,7 @@ function read(text, delimiter, label) {
   if (![',', ';', '\t'].includes(sep)) throw new Error('Choose comma, semicolon or tab.');
   let records;
   try {
-    records = parse(text, { delimiter: sep, bom: true, skip_empty_lines: true });
+    records = parse(text, { delimiter: sep, record_delimiter: rowEndings(text), bom: true, skip_empty_lines: true });
   } catch (error) {
     throw new Error(label + ': invalid CSV near line ' + (error.lines ?? '?') +
       '. Check quoting and column counts.', { cause: error });
